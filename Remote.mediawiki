@@ -1,8 +1,68 @@
-=List=
-<code> git remote -v </code>
+= Syntax =
 
-=Add=
-<code> git remote add origin <URL> </code>
+Overview:
+* list:
+** general <code> git remote -v </code>
+** detail: <code> git remote show <REMOTE_NAME> </code>
+* add: <code> git remote add origin <URL> </code>
+* change URL: <code> git remote set-url origin <URL> </code>
 
-=Change URL=
-<code> git remote set-url origin <URL> </code>
+= Remote registration =
+Cloning a repository automatically create the remote.
+<pre>
+origin	https://github.com/GradedJestRisk/git-training.wiki.git (fetch)
+origin	https://github.com/GradedJestRisk/git-training.wiki.git (push)
+</pre>
+
+And create the following entries in <code>.git/config</code>
+
+<pre>
+[remote "origin"]
+        url = https://github.com/GradedJestRisk/git-training.wiki.git
+        fetch = +refs/heads/*:refs/remotes/origin/*
+[branch "master"]
+        remote = origin
+        merge = refs/heads/master
+</pre>
+
+These entries are red when using <code> git remote show <REMOTE_NAME> </code>
+<pre>
+* remote origin
+  Fetch URL: https://github.com/GradedJestRisk/git-training.wiki.git
+  Push  URL: https://github.com/GradedJestRisk/git-training.wiki.git
+  HEAD branch: master
+  Remote branch:
+    master tracked
+  Local branch configured for 'git pull':
+    master merges with remote master
+  Local ref configured for 'git push':
+    master pushes to master (up to date)
+</pre>
+
+= references (refspecs) =
+All these are equivalenbt
+<pre>
+origin/master
+remotes/origin/master
+refs/remotes/origin/master
+</pre>
+
+See [https://git-scm.com/book/en/v2/Git-Internals-The-Refspec API]
+
+= reading remote =
+Fetch can fetch a specific branch on the remote and retrieve it on another branch locally.
+<code>git fetch <REMOTE_NAME> <REMOTE_BRANCH_NAME>:refs/remotes/origin/<REMOTE_BRANCH_NAME_ON_LOCAL</code>
+<code>git fetch origin master:refs/remotes/origin/mymaster</code>
+
+= Updating remote =
+<code> git push </code> updates remote refs using local refs.
+
+Syntax is <code> git push git <REMOTE_NAME> <BRANCH_NAME></code>
+
+So, updating <code> master </code> branch on <code> origin </code> remote is <code> git push origin master </code>. If you're already on master branch, and the remote is set for push, this can be shortened to <code> git push</code>.
+
+If you want to push on another branch, use colon pattern on branch name <code><SOURCE>:<DESTINATION></code>
+
+Full syntax is as follows <code> git push git <REMOTE_NAME> <LOCAL_BRANCH_NAME>:<LOCAL_BRANCH_NAME> </code>. 
+
+Example: Push master local branch to qa/master remote branch is <code>git push origin master:refs/heads/qa/master</code>
