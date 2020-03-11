@@ -1,3 +1,11 @@
+= Commit message =
+
+Best practice
+* [https://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html Tim Pope]
+* [https://dhwthompson.com/2019/my-favourite-git-commit David Thompson]
+
+
+= Checklist =
 A summary of [https://blog.octo.com/en/author/leo-jacquemin-lja/ Leo Jacquemin] blog post [https://blog.octo.com/en/seven-shades-of-git/ on git] proper use
 
 Summary:
