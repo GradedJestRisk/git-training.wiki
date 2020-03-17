@@ -4,6 +4,7 @@ Install client:
 * Windows: GitBash
 
 = GUIs =
+
 GUI:
 * Windows, Mac: [https://git-fork.com/ Fork]
 
@@ -27,3 +28,9 @@ Set proxy in Git
 <pre> 
 git config –global http.proxy http://<PROXY>:<PROXY-PORT> 
 </pre>
+
+== Pull strategy ==
+See [https://git-scm.com/docs/git-pull pull] strategy
+<code>git config --global pull.rebase preserve</code>
+
+= Update =
