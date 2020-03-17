@@ -1,7 +1,16 @@
-= Client =
-Install client:
-* Linux: Git 
-* Windows: GitBash
+= CLI=
+
+== Linux ==
+From git repository to get latest versions
+<pre>
+sudo add-apt-repository ppa:git-core/ppa -y
+sudo apt-get update
+sudo apt-get install git -y
+git --version
+</pre>
+
+== Windows ==
+[GitBash https://git-scm.com/download/win]
 
 = GUIs =
 
