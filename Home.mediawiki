@@ -1,2 +1,3 @@
 Welcome to the git-training wiki!
 
+First, read this [https://tom.preston-werner.com/2009/05/19/the-git-parable.html parable]
