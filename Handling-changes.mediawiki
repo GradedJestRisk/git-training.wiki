@@ -1,4 +1,71 @@
-= =
+= Conflicts =
+Git consider all files as plain text.
+Conflicts occurs when changes are made on the same location in a file.
+Git doesn't make any semantic/syntactic match, so two lines added at the end of a file, make a conflicts.
+Even if the changes are adding two bash functions, causing no conflict whatsoever from de developer point of view.
+
+Example while rebasing [this], switching C with B, target being A, C, B
+
+Steps:
+* lists file in conflict: <code>git status </code>
+* you'll get the rebase progress
+<pre>
+Last commands done (2 commands done):
+   pick 376a1cb Add A to file
+   pick e0fa5f1 Add C to file
+Next command to do (1 remaining command):
+   pick ce2be51 Add B to file
+You are currently rebasing branch 'topic' on 'd2ad125'.
+
+</pre>
+* and then the current conflict
+<pre>
+Unmerged paths:
+	both modified:   file.txt
+</pre>
+
+* open the file and find conflict
+** current state (before applying commit) : between <code> <<<<<<< HEAD </code> and <code> ======= </code>
+** commit to be applied : between <code> ======= </code> and <code> >>>>>>> e0fa5f1 </code>
+<pre>
+<<<<<<< HEAD
+=======
+B
+C
+>>>>>>> e0fa5f1... Add C to file
+</pre>
+
+* make the change (here, switch C with B)
+<pre>
+<<<<<<< HEAD
+=======
+C
+B
+>>>>>>> e0fa5f1... Add C to file
+</pre>
+* remove the markup
+** <code> >>>>>>> </code>
+** <code> <<<<<<< </code>
+** <code> ======= </code>
+* check conflict is marked as resolved: <code> git status </code>
+<pre>
+You are currently rebasing branch 'topic' on 'd2ad125'.
+  (all conflicts fixed: run "git rebase --continue")
+</pre>
+* add to staging:  <code> git add file.txt </code>
+* continue rebase: <code>git rebase --continue</code> 
+* you'll be offered the opportunity to change the commit message  
+* fix the next conflict
+<pre>
+<<<<<<< HEAD
+C
+=======
+>>>>>>> ce2be51... Add B to file
+B
+</pre>
+* you should ends with the message <code>Successfully rebased and updated refs/heads/topic.</code>
+
+= Force with lease =
 [https://blog.developer.atlassian.com/force-with-lease/ force considered harmful]
 
 = Common scenarios =
