@@ -26,7 +26,7 @@ Unmerged paths:
 
 * open the file and find conflict
 ** current state (before applying commit) : between <code> <<<<<<< HEAD </code> and <code> ======= </code>
-** commit to be applied : between <code> ======= </code> and <code> >>>>>>> e0fa5f1 </code>
+** commit to be applied : after <code> ======= </code> and <code> >>>>>>> e0fa5f1 </code>
 <pre>
 <<<<<<< HEAD
 =======
