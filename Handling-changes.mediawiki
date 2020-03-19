@@ -1,4 +1,6 @@
 = Conflicts =
+
+== rebase == 
 Git consider all files as plain text.
 Conflicts occurs when changes are made on the same location in a file.
 Git doesn't make any semantic/syntactic match, so two lines added at the end of a file, make a conflicts.
