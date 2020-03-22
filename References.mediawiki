@@ -2,8 +2,8 @@
 
 It explains:
 * symbols: 
-** @ : HEAD
-** @{u} : upstream branch
-** ^ : parent
-** ~<n> : nth parent (^^^ = ~3)
+** HEAD <code>@</code> 
+** upstream branch <code>@{u}</code> 
+** parent <code>^</code> 
+** nth parent <code>~<n></code>, eg. <code>^^^</code> same as <code>~3</code>
 * references resolution
