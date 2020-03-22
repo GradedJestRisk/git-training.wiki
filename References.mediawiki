@@ -1,11 +1,12 @@
-<code>git help revisions </code>
+= Symbols =
 
-It explains:
-* symbols: 
-** HEAD <code>@</code> 
-** upstream branch <code>@{u}</code> 
-** parent <code>^</code> 
-** nth parent <code>~<n></code>, eg. <code>^^^</code> same as <code>~3</code>
-* references resolution
+List:
+* HEAD <code>@</code> 
+* upstream branch <code>@{u}</code> 
+* parent <code>^</code> 
+* nth parent <code>~<n></code>, eg. <code>^^^</code> same as <code>~3</code>
 
-[https://gist.github.com/joechrysler/6073741 get nearest ancestor not on branch aka "parent"]
+More with <code>git help revisions </code>
+
+= Reference resolution =
+Get nearest ancestor not on branch aka "parent" with [https://gist.github.com/joechrysler/6073741 this gist]
