@@ -7,3 +7,5 @@ It explains:
 ** parent <code>^</code> 
 ** nth parent <code>~<n></code>, eg. <code>^^^</code> same as <code>~3</code>
 * references resolution
+
+[https://gist.github.com/joechrysler/6073741 get nearest ancestor not on branch aka "parent"]
