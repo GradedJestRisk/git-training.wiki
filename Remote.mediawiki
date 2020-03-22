@@ -1,3 +1,11 @@
+A remote is a link (pointer) to another repository:
+* can be on the same machine
+* can be on another machine, accessed through network, eg. through GitHub account
+
+An upstream branch is the remote branch linked with local branch.
+
+WARNING: upstream is ambiguous because it also refers to revisions => commit's parents, or branch ancestor. 
+
 = Syntax =
 
 Overview:
@@ -7,15 +15,13 @@ Overview:
 * add: <code> git remote add origin <URL> </code>
 * change URL: <code> git remote set-url origin <URL> </code>
 
-= Remote registration =
-Cloning a repository automatically create the remote.
-<pre>
-origin	https://github.com/GradedJestRisk/git-training.wiki.git (fetch)
-origin	https://github.com/GradedJestRisk/git-training.wiki.git (push)
-</pre>
+= Register remote =
 
-And create the following entries in <code>.git/config</code>
+Cloning a repository automatically:
+* create the remote;
+* set the upstream for all existing branches.
 
+This is stored in <code>.git/config</code> file
 <pre>
 [remote "origin"]
         url = https://github.com/GradedJestRisk/git-training.wiki.git
@@ -25,11 +31,15 @@ And create the following entries in <code>.git/config</code>
         merge = refs/heads/master
 </pre>
 
-These entries are red when using <code> git remote show <REMOTE_NAME> </code>
+<code>git remote -v</code> will show the remote's URL:
 <pre>
-* remote origin
-  Fetch URL: https://github.com/GradedJestRisk/git-training.wiki.git
-  Push  URL: https://github.com/GradedJestRisk/git-training.wiki.git
+origin	https://github.com/GradedJestRisk/git-training.wiki.git (fetch)
+origin	https://github.com/GradedJestRisk/git-training.wiki.git (push)
+</pre>
+
+<code> git remote show <REMOTE_NAME> </code> will show the remote's branches:
+<pre>
+* remote origin (..)
   HEAD branch: master
   Remote branch:
     master tracked
@@ -39,30 +49,31 @@ These entries are red when using <code> git remote show <REMOTE_NAME> </code>
     master pushes to master (up to date)
 </pre>
 
-= references (refspecs) =
-All these are equivalenbt
-<pre>
-origin/master
-remotes/origin/master
-refs/remotes/origin/master
-</pre>
+= Reading remote's branches =
+<code>git fetch</code> retrieve all changes on remote branches (including branhce creation).
+Fetch can fetch a specific branch on the remote and retrieve it on another branch locally:
+* <code>git fetch <REMOTE_NAME> <REMOTE_BRANCH_NAME>:refs/remotes/origin/<REMOTE_BRANCH_NAME_ON_LOCAL</code>
+* eg: <code>git fetch origin master:refs/remotes/origin/mymaster</code>
 
-See [https://git-scm.com/book/en/v2/Git-Internals-The-Refspec API]
+= Writing remote's branches =
+When you create a branch locally, it doesn't exists yet in the remote.
+If you want to push it, you need to specify in which remote branch to push it.
 
-= reading remote =
-Fetch can fetch a specific branch on the remote and retrieve it on another branch locally.
-<code>git fetch <REMOTE_NAME> <REMOTE_BRANCH_NAME>:refs/remotes/origin/<REMOTE_BRANCH_NAME_ON_LOCAL</code>
-<code>git fetch origin master:refs/remotes/origin/mymaster</code>
+<code>git branch --set-upstream-to=<remote>/<branch> <branch></code> eg. <code>git branch --set-upstream-to=origin/feature feature</code>
 
 = Updating remote =
 <code> git push </code> updates remote refs using local refs.
 
 Syntax is <code> git push git <REMOTE_NAME> <BRANCH_NAME></code>
 
-So, updating <code> master </code> branch on <code> origin </code> remote is <code> git push origin master </code>. If you're already on master branch, and the remote is set for push, this can be shortened to <code> git push</code>.
+So, updating <code> master </code> branch on <code> origin </code> remote is <code> git push origin master </code>. 
+
+If you're already on master branch, and the remote is set for push, this can be shortened to <code> git push</code>.
 
 If you want to push on another branch, use colon pattern on branch name <code><SOURCE>:<DESTINATION></code>
 
 Full syntax is as follows <code> git push git <REMOTE_NAME> <LOCAL_BRANCH_NAME>:<LOCAL_BRANCH_NAME> </code>. 
 
 Example: Push master local branch to qa/master remote branch is <code>git push origin master:refs/heads/qa/master</code>
+
+
