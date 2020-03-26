@@ -1,0 +1,74 @@
+= Reference =
+To allow offline mode in distributed systems, all identifiers in Git must share the same strategy. Therefore, content-based identification has been used, specifically [https://github.com/GradedJestRisk/security-training/wiki/hash#sha-1 sha1 hash].
+
+In git, every time on object should be specified, its reference is its SHA-1 hash, shortened SHA1
+
+= Objects =
+
+== General ==
+Stored in  <code>.git/objects</code>, use <code> watch -n .5 tree .git</code> to see them created 
+
+3 objects:
+* BLOB;
+* tree;
+* commit.
+
+Content:
+* BLOB is raw data (no metadata, like filename)
+* tree is a set of entries (hash-tree)
+** filename + permissions + BLOB's reference
+** reference a its sub-folder
+* commit
+** folder's reference
+** parent commit's reference (backward in time)
+** commiter metadata (name, email)
+
+Remarks:
+* 2 files with same content, different filename
+** 2 entries in different trees, with matching filename, with same ref
+** ref to the same BLOB, stored one time only
+* 2 folders with same content:
+** have same reference if all actions committed by same people, in same order, even on different fs
+** have different reference if one action has been splitted in 2 commits, even if resulting folder is the same
+
+== Example ==
+A folder contains 2 files:
+* README.md (empty)
+* index.js, content <code>console.log("hello, world !");</code>
+
+The last commit added index.js file.
+
+
+BLOB 648dda
+<pre>
+console.log("hello, world !");
+</pre>
++ 1 empty BLOB (README.md)
+
+Tree
+<pre>
+100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	README.md
+100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	index.js <= why same ???
+</pre>
+
+Commit 0bc16
+<pre>
+commit 0bc16eaa1e1782e399b9cb069e41ff0224a99234
+tree 5145704886f0914c21d7c6f93856accde5ee80a0
+parent c5a6b0640bcc130a14490c31bb40129e2b224bb1
+author Pierre TOP <topi@OCTO-TOPI.home> 1585207825 +0100
+committer Pierre TOP <topi@OCTO-TOPI.home> 1585207825 +0100
+
+    Add index.js
+</pre>
+
+
+== Show content ==
+List:
+* see object content <code>git show <REF></code>
+* see "pretty print" object content, eg. commit <code>git show --pretty=raw <REF></code>
+* see tree "pretty print" <code>git ls-tree <REF></code>
+
+= Branch =
+General:
+* reference to a commit ("tip of the branch")
