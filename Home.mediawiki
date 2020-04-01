@@ -1,5 +1,4 @@
 Welcome to the git-training wiki!
 
-You can:
-* first, read this [https://tom.preston-werner.com/2009/05/19/the-git-parable.html parable]
-* then watch this video about [https://www.youtube.com/watch?v=lG90LZotrpo internals]
+First, read this [https://tom.preston-werner.com/2009/05/19/the-git-parable.html parable]
+
