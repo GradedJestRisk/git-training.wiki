@@ -10,7 +10,7 @@ If you save diff, you use far less space. But you have high computational comple
 
 If you save file content, you use far more space. But you have low computational complexity: to check-out version N of a file, you have to check-out one file. Git save file content and can save space because:
 * identical file content are not duplicated (same BLOB);
-* you can use compression on BLOBS.
+* you can use compression on BLOBS (packed-file)
 
 = Objects =
 
@@ -27,7 +27,7 @@ Content:
 * tree is a set of entries (hash-tree)
 ** filename + permissions + BLOB's reference
 ** reference a its sub-folder
-* commit
+* commit (aka snapshot, highest-level object in the repo)
 ** folder's reference
 ** parent commit's reference (backward in time)
 ** commiter metadata (name, email)
@@ -83,3 +83,18 @@ List:
 = Branch =
 General:
 * reference to a commit ("tip of the branch")
+
+
+= Misc =
+
+diff show difference between working directory and staging
+diff show --staged difference between staging area and repository
+
+A branch is pointer to one commit, kind of "named reference" (string) to reference (hash). This commit is known as the "tip of the branch".
+
+HEAD is another pointer to the last commit created, so git reset --hard HEAD checkout all in the previous commit (discarding all changes). This will discard any unreferenced commit over time, but you can use git reflog to get the commit hash to reset again, or use the HEAD{N} notation (the reference pointed to by HEAD N steps ago
+
+
+git rm <FILE_TO_DELETE> is same as:
+* rm <FILE_TO_DELETE>
+* git add <FILE_TO_DELETE>
