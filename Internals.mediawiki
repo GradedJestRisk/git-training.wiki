@@ -5,6 +5,13 @@ To allow offline mode in distributed systems, all identifiers in Git must share 
 
 In git, every time on object should be specified, its reference is its SHA-1 hash, shortened SHA1
 
+= Save diff or full content ? =
+If you save diff, you use far less space. But you have high computational complexity: to check-out version N of a file, you have to sum add N-1 diffs
+
+If you save file content, you use far more space. But you have low computational complexity: to check-out version N of a file, you have to check-out one file. Git save file content and can save space because:
+* identical file content are not duplicated (same BLOB);
+* you can use compression on BLOBS.
+
 = Objects =
 
 == General ==
