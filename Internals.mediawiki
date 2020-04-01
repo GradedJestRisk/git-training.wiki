@@ -27,11 +27,13 @@ Content:
 
 Remarks:
 * 2 files with same content, different filename
-** 2 entries in different trees, with matching filename, with same ref
-** ref to the same BLOB, stored one time only
-* 2 folders with same content:
-** have same reference if all actions committed by same people, in same order, even on different fs
-** have different reference if one action has been splitted in 2 commits, even if resulting folder is the same
+** = 2 entries in the tree, each with its filename, with same reference
+** = one BLOB (stored once), pointed by the reference
+** this is surprising, because you really have two files
+* 2 folders with the same content:
+** have same reference if all actions were committed by same people, in the same sequence, no matter the filesystem
+** have different reference if one step in the sequence action has been splitted in 2 commits
+** this is surprising, because everything look the same if you look at the final state
 
 == Example ==
 A folder contains 2 files:
