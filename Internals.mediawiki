@@ -1,3 +1,5 @@
+[https://www.youtube.com/watch?v=lG90LZotrpo A great introduction, in video]
+
 = Reference =
 To allow offline mode in distributed systems, all identifiers in Git must share the same strategy. Therefore, content-based identification has been used, specifically [https://github.com/GradedJestRisk/security-training/wiki/hash#sha-1 sha1 hash].
 
