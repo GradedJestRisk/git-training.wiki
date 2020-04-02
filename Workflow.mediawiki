@@ -4,4 +4,6 @@ Branches:
 * under development: <code>develop</code>
 
 = GitFlow =
+Links:
 [https://nvie.com/posts/a-successful-git-branching-model/ Original post]
+[https://www.patrickzahnd.ch/blog.html Schemas]
