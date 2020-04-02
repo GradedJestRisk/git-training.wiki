@@ -41,5 +41,3 @@ git config –global http.proxy http://<PROXY>:<PROXY-PORT>
 == Pull strategy ==
 See [https://git-scm.com/docs/git-pull pull] strategy
 <code>git config --global pull.rebase preserve</code>
-
-= Update =
