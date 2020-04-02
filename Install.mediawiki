@@ -10,7 +10,7 @@ git --version
 </pre>
 
 == Windows ==
-[GitBash https://git-scm.com/download/win]
+[https://git-scm.com/download/win GitBash]
 
 = GUIs =
 
