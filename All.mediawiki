@@ -267,10 +267,6 @@ Save last commit (?)
 <pre>
 vi .git/hooks/post-commit
 
-For advanced use, look form
-* [https://github.com/commitizen/cz-cli Commitizer]
-* [https://github.com/leonardoanalista/cz-customizable Custom message for commitizer]
-
 #!/bin/sh
 printf "`git log -1 --pretty=%s`" > .gitmessage.txt
 
@@ -278,6 +274,11 @@ chmod +x .git/hooks/post-commit
 </pre>
 
 [https://itnext.io/enforcing-commit-templates-8cf3dbfe2510 Prepare commit message & enforce rules]
+
+For advanced use, use npm module
+* [https://github.com/commitizen/cz-cli Commitizer]
+* [https://github.com/leonardoanalista/cz-customizable Custom message for commitizer]
+
 
 == Modify pushed commit ==
 
