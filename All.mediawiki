@@ -275,9 +275,6 @@ chmod +x .git/hooks/post-commit
 
 [https://itnext.io/enforcing-commit-templates-8cf3dbfe2510 Prepare commit message & enforce rules]
 
-For advanced use, use npm module
-* [https://github.com/commitizen/cz-cli Commitizer]
-* [https://github.com/leonardoanalista/cz-customizable Custom message for commitizer]
 
 
 == Modify pushed commit ==
