@@ -11,6 +11,25 @@
 * Customizing questions [https://github.com/leonardoanalista/cz-customizable Custom message for commitizer]
 
 
+Install:
+* install commitizen locally: <code> npm install --save-dev commitizen </code>
+* install template locally: <code> npm install --save-dev cz-customizable</code>
+* link template in package.json: 
+<pre> 
+  "config": {
+    "commitizen": {
+      "path": "node_modules/cz-customizable"
+    }
+  },
+</pre>
+* copy [https://github.com/leonardoanalista/cz-customizable/blob/master/cz-config-EXAMPLE.js official template] in project root
+* add dummy file <code>touch foo.bar && git add foo.bar</code>
+* start commitizer <code>npx cz-git</code>
+
+Templates:
+* official [https://github.com/leonardoanalista/cz-customizable/blob/master/cz-config-EXAMPLE.js here]
+* mine [https://github.com/leonardoanalista/cz-customizable/blob/master/cz-config-EXAMPLE.js here]
+
 
 = Checklist =
 A summary of [https://blog.octo.com/en/author/leo-jacquemin-lja/ Leo Jacquemin] blog post [https://blog.octo.com/en/seven-shades-of-git/ on git] proper use
