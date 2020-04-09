@@ -25,8 +25,8 @@ Check:
 == commitizen ==
 
 2 npm modules:
-* Help user to compose his commit message by answering questions [https://github.com/commitizen/cz-cli Commitizer]
-* Customizing questions [https://github.com/leonardoanalista/cz-customizable Custom message for commitizer]
+* Help user to compose his commit message by answering questions with [https://github.com/commitizen/cz-cli commitizer]
+* Customizing questions wwith [https://github.com/leonardoanalista/cz-customizable cz-customizable]
 
 
 Install:
