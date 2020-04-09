@@ -41,6 +41,7 @@ Install:
   },
 </pre>
 * copy [https://github.com/leonardoanalista/cz-customizable/blob/master/cz-config-EXAMPLE.js official template] in project root
+* keep a copy: <code>cp cz-config-EXAMPLE.js cz-config.js</code>
 * add dummy file <code>touch foo.bar && git add foo.bar</code>
 * start commitizer <code>npx cz-git</code>
 
