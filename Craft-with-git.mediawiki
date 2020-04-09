@@ -1,8 +1,15 @@
 = Commit message =
 
-Best practice
+== Best practice ==
 * [https://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html Tim Pope]
 * [https://dhwthompson.com/2019/my-favourite-git-commit David Thompson]
+
+== commitizen ==
+
+2 npm modules:
+* Help user to compose his commit message by answering questions [https://github.com/commitizen/cz-cli Commitizer]
+* Customizing questions [https://github.com/leonardoanalista/cz-customizable Custom message for commitizer]
+
 
 
 = Checklist =
