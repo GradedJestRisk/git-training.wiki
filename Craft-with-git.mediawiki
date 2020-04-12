@@ -10,11 +10,48 @@ Summary:
 * More rebasing: useful tips during interactive rebases
 * Unresolved: code review commits 
 
-
 Check:
-* green branch: always commit with all tests passing
-* commit metadata: setup a template, and use body if needed to provide context of the change's rational
+* green branch: always commit with all tests passing (or check afterwards with --exec / -x)
+** <code>git rebase HEAD~3 --exec "npm run test"</code>
+** try it: 
+*** DIR=(...)/git-training/sandbox_repositories/ensure_green_commits
+***<code>git rebase HEAD~3 --exec "npm run --prefix $DIR test"</code>
+*** rebase fails with following message
+<pre>
+Executing: npm run --prefix (..)  
+> ensure_green_commits@1.0.0 test 
+> mocha
+  ✓ pass
+  ✓ also pass
+  2 passing (3ms)
 
+Executing: npm run --prefix (..) 
+> ensure_green_commits@1.0.0 test 
+> mocha
+  ✓ pass
+  ✓ also pass
+
+  1) fails ! red commit !:
+
+      AssertionError: expected true to be false
+      + expected - actual
+
+      -true
+      +false
+      
+      at Context.<anonymous> (test.js:15:18)
+      at processImmediate (internal/timers.js:456:21)
+
+npm ERR! code ELIFECYCLE
+npm ERR! errno 1
+npm ERR! ensure_green_commits@1.0.0 test: `mocha`
+npm ERR! Exit status 1
+(..)
+You can fix the problem, and then run
+  git rebase --continue
+</pre>
+
+* commit metadata: setup a template, and use body if needed to provide context of the change's rational
 
 = Commit message =
 
