@@ -10,15 +10,19 @@ Summary:
 * More rebasing: useful tips during interactive rebases
 * Unresolved: code review commits 
 
-Check:
-* green branch: always commit with all tests passing (or check afterwards with --exec / -x)
-** <code>git rebase HEAD~3 --exec "npm run test"</code>
-** try it (and fix typo in commit message): 
-*** download [https://github.com/GradedJestRisk/git-training/tree/master/sandbox_repositories/ensure_green_commits this folder] 
-*** install dependencies : <code>npm install </code>
-*** run test to check last commit is green: <code>npm test</code>
-*** run interactive rebase with tests: <code>git rebase HEAD~3 -ix "npm run test"</code>
-*** rebase will fail at second step with the following message:
+= Green branch =
+
+Always commit with all tests passing.
+
+To check afterwards, or after a rebase, use git --exec / -x: <code>git rebase HEAD~3 --exec "npm run test"</code>
+
+Try it (and fix typo in commit message): 
+* download [https://github.com/GradedJestRisk/git-training/tree/master/sandbox_repositories/ensure_green_commits this folder] 
+* install dependencies : <code>npm install </code>
+* run test to check last commit is green: <code>npm test</code>
+* run interactive rebase with tests: <code>git rebase HEAD~3 -ix "npm run test"</code>
+
+Rebase will fail at second step with the following message:
 <pre>
 Executing: npm run --prefix (..)  
 > ensure_green_commits@1.0.0 test 
@@ -53,7 +57,6 @@ You can fix the problem, and then run
   git rebase --continue
 </pre>
 
-* commit metadata: setup a template, and use body if needed to provide context of the change's rational
 
 = Commit message =
 
