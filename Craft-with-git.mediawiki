@@ -13,11 +13,12 @@ Summary:
 Check:
 * green branch: always commit with all tests passing (or check afterwards with --exec / -x)
 ** <code>git rebase HEAD~3 --exec "npm run test"</code>
-** try it: 
-*** get [https://github.com/GradedJestRisk/git-training/tree/master/sandbox_repositories/ensure_green_commits this folder] and install dependencies : <code>npm install </code>
-*** set DIR to current directory: <code> DIR=(...)/git-training/sandbox_repositories/ensure_green_commits</code>
-***<code>git rebase HEAD~3 --exec "npm run --prefix $DIR test"</code>
-*** rebase fails with following message
+** try it (and fix typo in commit message): 
+*** download [https://github.com/GradedJestRisk/git-training/tree/master/sandbox_repositories/ensure_green_commits this folder] 
+*** install dependencies : <code>npm install </code>
+*** run test to check last commit is green: <code>npm test</code>
+*** run interactive rebase with tests: <code>git rebase HEAD~3 -ix "npm run test"</code>
+*** rebase will fail at second step with the following message:
 <pre>
 Executing: npm run --prefix (..)  
 > ensure_green_commits@1.0.0 test 
