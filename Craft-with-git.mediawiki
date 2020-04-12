@@ -72,9 +72,12 @@ You can fix the problem, and then run
 
 
 Install:
-* install commitizen locally: <code> npm install --save-dev commitizen </code>
-* install template locally: <code> npm install --save-dev cz-customizable</code>
-* link template in package.json: 
+* install commitizen : <code> npm install --save-dev commitizen </code>
+* install conventional template <code>npx commitizen init cz-conventional-changelog --save-dev --save-exact</code>
+* make some changes: <code>touch foo.bar</code>
+* start commitizer <code>npx cz-git</code> or <code>./node_modules/.bin/git-cz</code>
+* install customizable template: <code> npm install --save-dev cz-customizable</code>
+* in package.json, update commitizen config path section to match this one:
 <pre> 
   "config": {
     "commitizen": {
@@ -83,9 +86,25 @@ Install:
   },
 </pre>
 * copy [https://github.com/leonardoanalista/cz-customizable/blob/master/cz-config-EXAMPLE.js official template] in project root
-* keep a copy: <code>cp cz-config-EXAMPLE.js cz-config.js</code>
-* add dummy file <code>touch foo.bar && git add foo.bar</code>
 * start commitizer <code>npx cz-git</code>
+* make a copy: <code>cp cz-config-EXAMPLE.js .cz-config.js</code> (note the dotfile)
+* hack your changes in <code>.cz-config.js</code>, sample [https://raw.githubusercontent.com/GradedJestRisk/git-training/master/config/cz_customizable/template/.cz-config.js here]
+* make a change <code>echo "baz">> foo.bar && git add foo.bar</code>
+* start commitizer <code>npx cz-git</code>
+* ask the questions till you get
+<pre>
+###--------------------------------------------------------###
+[feat](Front-end) add implicit user access renewal
+
+According to Oauth2 guidelines
+https://www.oauth.com/oauth2-servers/access-tokens/refreshing-access-tokens/
+###--------------------------------------------------------###
+Commit the changes now ? (Yneh) 
+</pre>
+* answer Y (Yes), E would redirect you to git's default editor
+* check the commit message: <code>git log </code>
+
+A sandbox module can be found here [https://github.com/GradedJestRisk/git-training/tree/master/config/cz_customizable/sandbox here]
 
 Templates:
 * official [https://github.com/leonardoanalista/cz-customizable/blob/master/cz-config-EXAMPLE.js here]
