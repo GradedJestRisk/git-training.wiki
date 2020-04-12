@@ -101,11 +101,11 @@ https://www.oauth.com/oauth2-servers/access-tokens/refreshing-access-tokens/
 ###--------------------------------------------------------###
 Commit the changes now ? (Yneh) 
 </pre>
-* answer Y (Yes), E would redirect you to git's default editor
+* answer Y (Yes); e (edit) would redirect you to git's default editor
 * check the commit message: <code>git log </code>
 * if happy, add commitizen badge to you README: 
 <pre> 
 [![Commitizen friendly](https://img.shields.io/badge/commitizen-friendly-brightgreen.svg)](http://commitizen.github.io/cz-cli/)
 </pre>
 
-A sandbox module can be found here [https://github.com/GradedJestRisk/git-training/tree/master/config/cz_customizable/sandbox here]
+A sandbox module can be found [https://github.com/GradedJestRisk/git-training/tree/master/config/cz_customizable/sandbox here]
