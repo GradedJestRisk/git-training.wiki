@@ -14,7 +14,8 @@ Check:
 * green branch: always commit with all tests passing (or check afterwards with --exec / -x)
 ** <code>git rebase HEAD~3 --exec "npm run test"</code>
 ** try it: 
-*** DIR=(...)/git-training/sandbox_repositories/ensure_green_commits
+*** get [https://github.com/GradedJestRisk/git-training/tree/master/sandbox_repositories/ensure_green_commits this folder] and install dependencies : <code>npm install </code>
+*** set DIR to current directory: <code> DIR=(...)/git-training/sandbox_repositories/ensure_green_commits</code>
 ***<code>git rebase HEAD~3 --exec "npm run --prefix $DIR test"</code>
 *** rebase fails with following message
 <pre>
