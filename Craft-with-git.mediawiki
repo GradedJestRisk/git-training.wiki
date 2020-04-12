@@ -103,10 +103,9 @@ Commit the changes now ? (Yneh)
 </pre>
 * answer Y (Yes), E would redirect you to git's default editor
 * check the commit message: <code>git log </code>
+* if happy, add commitizen badge to you README: 
+<pre> 
+[![Commitizen friendly](https://img.shields.io/badge/commitizen-friendly-brightgreen.svg)](http://commitizen.github.io/cz-cli/)
+</pre>
 
 A sandbox module can be found here [https://github.com/GradedJestRisk/git-training/tree/master/config/cz_customizable/sandbox here]
-
-Templates:
-* official [https://github.com/leonardoanalista/cz-customizable/blob/master/cz-config-EXAMPLE.js here]
-* mine [https://github.com/leonardoanalista/cz-customizable/blob/master/cz-config-EXAMPLE.js here]
-
