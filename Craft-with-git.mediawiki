@@ -62,6 +62,8 @@ You can fix the problem, and then run
 == Enforce with hooks==
 Use [https://itnext.io/using-git-hooks-to-enforce-branch-naming-policy-ffd81fa01e5e hooks]
 
+A base pattern can be checked [https://www.regextester.com/109925 here]
+
 = Commit message =
 
 == Best practice ==
