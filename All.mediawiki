@@ -65,6 +65,28 @@ Clone in specific folder <br>
 ==checkout==
 
 ===branch===
+
+Because of branch name restriction, see [https://stackoverflow.com/questions/3651860/which-characters-are-illegal-within-a-branch-name here], better avoid:
+* slash /, antislash \
+* dot .
+* space 
+* tilde ~
+* caret ^
+* colon : 
+* question-mark ?
+* asterisk *
+* open bracket []
+* parenthese ()
+* arobase @
+
+Anyway, you can:
+* use dash -, if you don't use it as first character
+* use parenthese (),  if you double-quote the branch name <code> git branch "my()branch"</code>, but be careful especially when using zsh (see [https://stackoverflow.com/questions/32355540/complex-git-branch-name-broke-all-git-commands here ] why
+
+To sum up, you can use:
+* a-z, A-Z, 1-9
+* - wiwthin
+
 ===tag===
 <pre>
 git checkout version <TAG_NAME> -b <BRANCH_NAME>
