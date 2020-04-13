@@ -109,3 +109,6 @@ Commit the changes now ? (Yneh)
 </pre>
 
 A sandbox module can be found [https://github.com/GradedJestRisk/git-training/tree/master/config/cz_customizable/sandbox here]
+
+= Misc =
+You can write your own hooks in js, see [https://medium.com/@Sergeon/using-javascript-in-your-git-hooks-f0ce09477334 here]
