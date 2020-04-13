@@ -57,6 +57,11 @@ You can fix the problem, and then run
   git rebase --continue
 </pre>
 
+= branch name =
+
+== Enforce with hooks==
+Use [https://itnext.io/using-git-hooks-to-enforce-branch-naming-policy-ffd81fa01e5e hooks]
+
 = Commit message =
 
 == Best practice ==
