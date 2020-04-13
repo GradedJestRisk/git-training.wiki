@@ -57,14 +57,13 @@ You can fix the problem, and then run
   git rebase --continue
 </pre>
 
-
 = Commit message =
 
 == Best practice ==
 * [https://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html Tim Pope]
 * [https://dhwthompson.com/2019/my-favourite-git-commit David Thompson]
 
-== commitizen ==
+== Compose with commitizen ==
 
 2 npm modules:
 * Help user to compose his commit message by answering questions with [https://github.com/commitizen/cz-cli commitizer]
@@ -109,6 +108,9 @@ Commit the changes now ? (Yneh)
 </pre>
 
 A sandbox module can be found [https://github.com/GradedJestRisk/git-training/tree/master/config/cz_customizable/sandbox here]
+
+== Enforce with commitlint==
+[https://commitlint.js.org/#/guides-local-setup Install]
 
 = Misc =
 You can write your own hooks in js, see [https://medium.com/@Sergeon/using-javascript-in-your-git-hooks-f0ce09477334 here]
