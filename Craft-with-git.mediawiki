@@ -57,7 +57,7 @@ You can fix the problem, and then run
   git rebase --continue
 </pre>
 
-= branch name =
+= Branch name =
 
 == Enforce with hooks ==
 A bash script triggered by a pre-commit hook can cover the most basic needs. You'll just need to write
@@ -123,5 +123,17 @@ A sandbox module can be found [https://github.com/GradedJestRisk/git-training/tr
 
 A sandbox is available [https://github.com/GradedJestRisk/git-training/tree/master/config/enforce-commit-rules/commitlint/sandbox here]
 
-= Misc =
-You can write your own hooks in js, see [https://medium.com/@Sergeon/using-javascript-in-your-git-hooks-f0ce09477334 here]
+= Custom commit enforcing =
+You can write your own hooks in js, see [https://medium.com/@Sergeon/using-javascript-in-your-git-hooks-f0ce09477334 here].
+
+You can then:
+* lint branch name
+* lint commit message
+* check for unusual committed files 
+** IDE folders
+** package.json, package-lock.json
+** temporary files (.swp)
+* prevent pushing on reserved branches, eg master
+* warn about commit size 
+** too much files
+** file are too big
