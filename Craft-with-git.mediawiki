@@ -59,10 +59,13 @@ You can fix the problem, and then run
 
 = branch name =
 
-== Enforce with hooks==
-Use [https://itnext.io/using-git-hooks-to-enforce-branch-naming-policy-ffd81fa01e5e hooks]
+== Enforce with hooks ==
+A bash script triggered by a pre-commit hook can cover the most basic needs. You'll just need to write
+regular expressions [https://itnext.io/using-git-hooks-to-enforce-branch-naming-policy-ffd81fa01e5e hooks]
 
-A base pattern can be checked [https://www.regextester.com/109925 here]
+In case you're having hard time with regular expressions, you can give them a try [https://www.regextester.com/109925 online before]
+
+A sandbox is available [https://github.com/GradedJestRisk/git-training/tree/master/config/enforce-commit-rules/hook/bash here]
 
 = Commit message =
 
@@ -75,7 +78,6 @@ A base pattern can be checked [https://www.regextester.com/109925 here]
 2 npm modules:
 * Help user to compose his commit message by answering questions with [https://github.com/commitizen/cz-cli commitizer]
 * Customizing questions wwith [https://github.com/leonardoanalista/cz-customizable cz-customizable]
-
 
 Install:
 * install commitizen : <code> npm install --save-dev commitizen </code>
@@ -118,6 +120,8 @@ A sandbox module can be found [https://github.com/GradedJestRisk/git-training/tr
 
 == Enforce with commitlint==
 [https://commitlint.js.org/#/guides-local-setup Install]
+
+A sandbox is available [https://github.com/GradedJestRisk/git-training/tree/master/config/enforce-commit-rules/commitlint/sandbox here]
 
 = Misc =
 You can write your own hooks in js, see [https://medium.com/@Sergeon/using-javascript-in-your-git-hooks-f0ce09477334 here]
