@@ -137,3 +137,10 @@ You can then:
 * warn about commit size 
 ** too much files
 ** file are too big
+
+= Analyze repo = 
+From [https://pragprog.com/book/atcrime/your-code-as-a-crime-scene Your code as a crime scene book]
+
+List:
+* [https://github.com/adamtornhill/code-maat code-maat in clojure]
+* [https://github.com/smontanari/code-forensics code-forensic, in node js]
