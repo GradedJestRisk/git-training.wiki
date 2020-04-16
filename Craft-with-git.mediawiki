@@ -144,3 +144,14 @@ From [https://pragprog.com/book/atcrime/your-code-as-a-crime-scene Your code as 
 List:
 * [https://github.com/adamtornhill/code-maat code-maat in clojure]
 * [https://github.com/smontanari/code-forensics code-forensic, in node js]
+
+Analyze code churn:
+* show log with relative HEAD 
+** 10 entries only <code>git log --oneline | nl -v0 | sed 's/^ \+/&HEAD~/'</code>
+** N entries: <code>git log --first-parent --pretty="%s" -20 | nl -v 0 | sed 's/\([0-9].*$\)/HEAD~\1/' </code>
+* get all files changed in a range <code>git diff --name-only HEAD~10 HEAD~5</code>
+* get commit count on a file: 
+** since repo origin <code>git log --format=oneline <FILE> | wc -l</code>
+** in a commit range  <code>git log REF1..REF2 --format=oneline <FILE> | wc -l</code>
+
+
