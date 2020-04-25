@@ -68,5 +68,11 @@ Host github.com-GradedJestRisk
 </pre>
 
 == another way ==
-
 package direnv
+
+= CLI (gh) =
+[https://cli.github.com/manual/ API]
+
+List:
+* create repo using current directory: <code>gh repo create --public</code>
+* create public repo (no issues or project): <code>gh repo create REPO_NAME --public --enable-issues=false --description DESCRIPTION </code>
