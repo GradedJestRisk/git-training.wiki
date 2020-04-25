@@ -76,3 +76,10 @@ package direnv
 List:
 * create repo using current directory: <code>gh repo create --public</code>
 * create public repo (no issues or project): <code>gh repo create REPO_NAME --public --enable-issues=false --description DESCRIPTION </code>
+* pull request:
+** list: 
+*** open <code>gh pr list</code>
+*** all <code>gh pr list --state="all"</code>
+** create interactively: <code>gh pr create</code>
+** with title and description <code>gh pr create --title TITLE --body DESCRIPTION </code>
+* issues
