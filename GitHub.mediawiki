@@ -82,6 +82,7 @@ List:
 *** all <code>gh pr list --state all</code>
 ** create interactively: <code>gh pr create</code>
 ** with title and description <code>gh pr create --title TITLE --body DESCRIPTION </code>
+** checkout: <code> gh pr checkout </code>
 * issues
 ** list: 
 *** open <code>gh issue list</code>
