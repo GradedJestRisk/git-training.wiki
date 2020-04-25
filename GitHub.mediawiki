@@ -79,7 +79,10 @@ List:
 * pull request:
 ** list: 
 *** open <code>gh pr list</code>
-*** all <code>gh pr list --state="all"</code>
+*** all <code>gh pr list --state all</code>
 ** create interactively: <code>gh pr create</code>
 ** with title and description <code>gh pr create --title TITLE --body DESCRIPTION </code>
 * issues
+** list: 
+*** open <code>gh issue list</code>
+*** all <code>gh issue list --state all</code>
