@@ -7,6 +7,8 @@ List:
 ** since last commit <code>git diff</code>
 ** between current and a branch  <code>? </code>
 ** between 2 branches  <code>git diff <BRANCH_1> <BRANCH_2> </code>
+* file 
+** with no branch switch: <code>git show REF:FILENAME</code>
 * commit
 ** per hunks <code> git add --patch </code>
 ** without test (disable pre-commit hook) <code>git commit --no-verify </code>
