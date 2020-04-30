@@ -1,5 +1,9 @@
 [https://github.com/k88hudson/git-flight-rules In panic, look here first !]
 
+= Extract a file version without checkout a branch =
+<code> git restore --source REFERENCE FILE</code>, eg. <code> git restore --source master~2 package.json </code>
+
+
 = Conflicts =
 
 == rebase == 
