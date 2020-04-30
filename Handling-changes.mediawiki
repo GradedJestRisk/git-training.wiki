@@ -80,3 +80,10 @@ B
 Steps:
 * get remote changes: <code>git fetch --all</code>
 * overwrite local with remote: <code>git reset --hard origin/master </code>
+
+= rebase VS checkout =
+
+List:
+* <code>checkout</code> moves HEAD, but does not update branch pointer (eg. master) - it restore working directory index
+* <code>checkout</code> moves HEAD and updates branch pointer (eg. master) - --soft change nothing more / (no param) change index / --hard change index and working directory
+[https://stackoverflow.com/questions/3639342/whats-the-difference-between-git-reset-and-git-checkout Nice pictures here]
