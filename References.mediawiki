@@ -1,10 +1,63 @@
 = Symbols =
 
 List:
-* HEAD <code>@</code> 
-* upstream branch <code>@{u}</code> 
-* parent <code>^</code> 
-* nth parent <code>~<n></code>, eg. <code>^^^</code> same as <code>~3</code>
+* HEAD <code>@</code>, eg. git checkout @ = git checkout HEAD
+* upstream branch <code>REF@{u}</code> or <code>REF@{upstream}</code>, eg <code>@{u}</code> is current branch upstream
+* parent commit <code>^</code>, eg C0-> C1 -> C2 <- HEAD, HEAD^ is C1, @^ is C1, @^^ is C0 (it accepts a number, but usually tile is prefered:  @^1 is C1 , HEAD^^ is C0, HEAD^2 is C0)
+* nth parent <code>~<n></code>, eg C0-> C1 -> C2 <- HEAD, @~2 is C0 
+
+Reflog:
+* "the n-th prior value of that ref" <code>REFERENCE@{N}</code>: master@{1} is the commit pointed by master, on the previous change (eg. on branch master pointing to C1 - git commit create C2: master{0} is C2, master{1} is C1)
+
+Ranges:
+* ancestors: <code> r1 </code> means all r1 ancestors, including r1
+* interval: 
+** <code>^r1 r2</code> means all commits between r1 and r2, excluding r1, eg ] r1; r2 ]
+** <code>r1..r2</code> is shorthand for <code>^r1 r2</code>, eg ] r1; r2 ]
+* non-intersection:  <code>r1...r2</code>: all commits reachable from r1 or r2, but not both
+
+<pre>
+   G   H   I   J
+    \ /     \ /
+     D   E   F
+      \  |  / \
+       \ | /   |
+        \|/    |
+         B     C
+          \   /
+           \ /
+            A
+
+Args   Expanded arguments    Selected commits
+D                            G H D
+D F                          G H I J D F
+^G D                         H D
+^D B                         E I J F B
+^D B C                       E I J F B C
+C                            I J F C
+B..C   = ^B C                C
+B...C  = B ^F C              G H D E B C
+</pre>
+
+Using symbols
+<pre>
+B^-    = B^..B
+       = ^B^1 B              E I J F B
+C^@    = C^1
+       = F                   I J F
+B^@    = B^1 B^2 B^3
+       = D E F               D G H E F I J
+C^!    = C ^C^@
+       = C ^C^1
+       = C ^F                C
+B^!    = B ^B^@
+       = B ^B^1 ^B^2 ^B^3
+       = B ^D ^E ^F          B
+F^! D  = F ^I ^J D           G H D F
+</pre>
+
+
+
 
 More with <code>git help revisions </code>
 
