@@ -73,8 +73,12 @@ B
 </pre>
 * you should ends with the message <code>Successfully rebased and updated refs/heads/topic.</code>
 
-= Force with lease =
-[https://blog.developer.atlassian.com/force-with-lease/ force considered harmful]
+= If you rewrote the history =
+Push only if the remote hasn't changed, or you will overwrite someone else's changes, see [https://blog.developer.atlassian.com/force-with-lease/ force considered harmful].
+
+To do so: 
+* check you HAVE NOT updated remote's status (look in your CLI history for <code>git fetch </code>)
+* try to push <code> git push --force-with-lease</code>
 
 = Common scenarios =
 
