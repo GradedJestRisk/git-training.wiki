@@ -87,3 +87,8 @@ List:
 ** list: 
 *** open <code>gh issue list</code>
 *** all <code>gh issue list --state all</code>
+
+= API =
+List
+* get branch details: <code> curl https://api.github.com/repos/GradedJestRisk/git-training/branches/master </code>
+
