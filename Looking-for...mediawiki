@@ -1,0 +1,15 @@
+= Format =
+[https://git-scm.com/docs/pretty-formats output formats] for <code> --pretty=""</code>, eg <code> --pretty="%cd"</code> shows commit date
+Handful:
+* commit 
+** hash (abbr): <code>%h</code>
+** parent hash (abbr): <code>%p</code>
+** date: <code>%cd</code>
+** subject: <code>%s</code>
+** commiter name: <code>%cd</code>
+
+
+List:
+* get diff <code>--patch</code>
+* remove context <code> --unified=0  </code>
+
