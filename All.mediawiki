@@ -310,3 +310,8 @@ git push --force-with-lease
 </pre>
 
 [https://tecadmin.net/delete-commit-history-in-github/ Remove from history  implies remove all history]
+
+= File operation =
+Include OS command and git staging:
+* git-rm
+* git-mv
