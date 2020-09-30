@@ -315,3 +315,8 @@ git push --force-with-lease
 Include OS command and git staging:
 * git-rm
 * git-mv
+
+= Bulk commit change =
+List:
+* from a commit up to HEAD <code> rebase --execute</code>
+* on commit rantge: [https://stackoverflow.com/questions/26983700/git-run-shell-command-for-each-commit rev-list]
