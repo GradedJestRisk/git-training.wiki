@@ -23,6 +23,7 @@ List:
 = Common =
 
 == create repo ==
+
 === .gitattributes ===
 [https://git-scm.com/docs/gitattributes doc]
 ==== attributes ====
@@ -62,11 +63,11 @@ Values:
 Clone in specific folder <br>
 <code>git clone git@github.com:whatever FOLDER_NAME</code>
 
-==branch==
+== branch ==
 
-==checkout==
+== checkout ==
 
-===branch===
+=== branch ===
 
 Because of branch name restriction, see [https://stackoverflow.com/questions/3651860/which-characters-are-illegal-within-a-branch-name here], better avoid:
 * slash /, antislash \
@@ -132,6 +133,15 @@ List:
 *** just a line: <code> git commit --amend </code>
 *** changed many things, change the commit message <code> git commit --amend --no-edit </code>
 ** and already pushed : <code>git push --force origin <BRANCH></code>
+
+== pull ==
+Options
+* rebase : <code> --rebase=merges </code>
+* stash before rebase : <code> --autostash </code>
+
+Matching configuration
+$ git config pull.rebase true
+$ git config rebase.autoStash true
 
 == compare == 
 
