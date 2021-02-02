@@ -137,11 +137,15 @@ List:
 == pull ==
 Options
 * rebase : <code> --rebase=merges </code>
-* stash before rebase : <code> --autostash </code>
+* preserve uncommited changes (use stash) : <code> --autostash </code>
 
 Matching configuration
-$ git config pull.rebase true
-$ git config rebase.autoStash true
+<pre>
+[pull]
+   rebase = merges
+[rebase]
+   autoStash = true
+</pre>
 
 == compare == 
 
