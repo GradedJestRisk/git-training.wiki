@@ -6,3 +6,30 @@ List:
 - pre-push
 
 
+# Post checkout
+
+https://gist.github.com/sindresorhus/6465739
+
+Install 
+```bash
+checkoutType=$3
+
+[[ $checkoutType == 1 ]] && checkoutType='branch' ||
+checkoutType='file' ;
+
+check_run() {
+    echo "$changed_files" | grep --quiet "$1" && eval "$2"
+}
+
+[[ $checkoutType = 'branch' ]] && {
+    
+    changed_files="$(git diff-tree -r --name-only --no-commit-id $prevHEAD $newHEAD)"
+    
+    # node - use whichever works for you
+    check_run yarn.lock "yarn install"
+    # check_run package-lock.json "npm install"
+
+   # composer
+    check_run composer.lock "composer install"
+}
+```
