@@ -12,10 +12,16 @@ https://gist.github.com/sindresorhus/6465739
 
 Install 
 ```bash
+#!/usr/bin/env bash
+
+set -e
+
+prevHEAD=$1
+newHEAD=$2
 checkoutType=$3
 
-[[ $checkoutType == 1 ]] && checkoutType='branch' ||
-checkoutType='file' ;
+
+[[ $checkoutType == 1 ]] && checkoutType='branch' || checkoutType='file' ;
 
 check_run() {
     echo "$changed_files" | grep --quiet "$1" && eval "$2"
