@@ -1,3 +1,6 @@
+## Hooks
+
+## Doc
 https://git-scm.com/docs/githooks
 
 List:
@@ -6,7 +9,11 @@ List:
 - pre-push
 
 
-# Post checkout
+## Pre-commit
+
+See also [NodeJs](https://github.com/GradedJestRisk/js-training/wiki/Lint#lint-staged)
+
+## Post checkout
 
 https://gist.github.com/sindresorhus/6465739
 
