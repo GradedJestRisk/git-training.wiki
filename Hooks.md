@@ -1,4 +1,4 @@
-## Hooks
+# Hooks
 
 ## Doc
 https://git-scm.com/docs/githooks
@@ -8,6 +8,7 @@ List:
 - pre-commit
 - pre-push
 
+https://git-scm.com/docs/githooks
 
 ## Pre-commit
 
@@ -46,3 +47,30 @@ check_run() {
     check_run composer.lock "composer install"
 }
 ```
+
+## Tools
+
+To easy, you can use
+- husky
+- prem-commit (python)
+
+### pre-commit (python)
+
+https://pre-commit.com/
+
+Generate configuration
+```shell
+pre-commit sample-config > .pre-commit-config.yaml
+```
+
+Install configuration
+```shell
+pre-commit install
+```
+
+Dry-run
+```shell
+pre-commit run --all-files
+```
+
+
